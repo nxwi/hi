@@ -16,17 +16,17 @@ window.onload = function() {
     var hours =  date.getHours();
     var minutes =  date.getMinutes();
     var current = hours + (minutes * .01);
-    if (current >= 5 && current < 19) return 'Have a nice day.';
-    if (current >= 19 && current < 22) return 'Have a nice evening.';
-    if (current >= 22 || current < 5) return 'Have a good night.';
+    if (current >= 5 && current < 19) return 'Have a nice day';
+    if (current >= 19 && current < 22) return 'Have a nice evening';
+    if (current >= 22 || current < 5) return 'Have a good night';
   }
 
   var messages = [
     'Hey there 👋',
-    'I\'m Naswih.',
-    'I\'m a Network Engineer based in Oman.',
+    'I\'m Naswih',
+    'I\'m a Network Engineer based in Oman',
     'Currently prepping for my AZ-104 certification',
-    'Also experimenting with Linux servers & networking labs on the side.',
+    'Also experimenting with Linux servers & networking labs on the side',
     'You can find me on <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/nsw1h">Instagram</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/naswih/">LinkedIn</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/nxwi">GitHub</a>',
     'Or contact me directly at <a href="mailto:hi@naswih.com">hi@naswih.com</a>',
     getCurrentTime(),
