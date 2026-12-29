@@ -35,25 +35,11 @@ body {
   min-height: 100dvh;
   font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol';
 }
-.top-bar {
-  width: 100vw;
-  padding: .85rem .9rem 0;
-  font-size: .75rem;
-  color: var(--fg1);
-}
-.top-bar a {
-  color: var(--a0);
-  text-decoration: none;
-}
-.top-bar a:hover {
-  text-decoration: underline;
-}
 .messages {
   overflow: auto;
-  flex: 1;
-  min-height: 0;
   width: 100vw;
-  padding: .75rem .9rem 1rem;
+  max-height: 100vh;
+  padding: 1rem .9rem;
 }
 .bubble {
   overflow: hidden;

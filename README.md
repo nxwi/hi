@@ -12,7 +12,7 @@ Live at [hi.naswih.com](https://hi.naswih.com) · Portfolio at [naswih.com](http
 
 ## Structure
 
-- `index.html` — Page markup, Open Graph / Twitter preview metadata, and top header
+- `index.html` — Page markup and Open Graph / Twitter preview metadata
 - `css/styles.css` — Light/dark theme variables (`prefers-color-scheme`) and chat bubble styles
 - `js/scripts.js` — Message sequence and dynamic local-time greeting
 - `vercel.json` — Vercel static deployment config (`cleanUrls`)

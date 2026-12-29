@@ -21,7 +21,7 @@ window.onload = function() {
 
   var messages = [
     'Hey there 👋',
-    'I\'m Naswih',
+    'I\'m Naswih · <a target="_blank" rel="noopener noreferrer" href="https://naswih.com">Portfolio ↗</a>',
     'I\'m a Network Engineer based in Oman',
     'Currently prepping for my AZ-104 certification',
     'Also experimenting with Linux servers & networking labs on the side',
