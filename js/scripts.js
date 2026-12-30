@@ -7,9 +7,10 @@
 window.onload = function() {
 
   var messagesEl = /** @type {HTMLElement} */(document.querySelector('.messages'));
-  var typingSpeed = 20;
+  var typingSpeed = 10;
   var loadingText = '<b>•</b><b>•</b><b>•</b>';
   var messageIndex = 0;
+  var showingAll = false;
 
   var getCurrentTime = function() {
     var hours = new Date().getHours();
@@ -21,8 +22,8 @@ window.onload = function() {
 
   var messages = [
     'Hey there 👋',
-    'I\'m Naswih · <a target="_blank" rel="noopener noreferrer" href="https://naswih.com">Portfolio ↗</a>',
-    'I\'m a Network Engineer based in Oman',
+    'I\'m Naswih, an IT Support Engineer focused on networking, based in Oman',
+    'Here\'s my <a target="_blank" rel="noopener noreferrer" href="https://naswih.com">Portfolio ↗</a>',
     'Currently prepping for my AZ-104 certification',
     'Also experimenting with Linux servers & networking labs on the side',
     'You can find me on <a target="_blank" rel="noopener noreferrer" href="https://instagram.com/nsw1h">Instagram</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/naswih/">LinkedIn</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/nxwi">GitHub</a>',
@@ -138,6 +139,10 @@ window.onload = function() {
     });
     setTimeout(function() {
       loadingLoop.pause();
+      if (showingAll) {
+        dotsPulse.pause();
+        return;
+      }
       dotsPulse.restart({
         opacity: 0,
         scale: 0,
@@ -169,12 +174,46 @@ window.onload = function() {
 
   var sendMessages = function() {
     var message = messages[messageIndex];
-    if (!message) return;
+    if (!message || showingAll) return;
     sendMessage(message);
     ++messageIndex;
-    setTimeout(sendMessages, (message.replace(/<(?:.|\n)*?>/gm, '').length * typingSpeed) + anime.random(900, 1200));
+    setTimeout(sendMessages, (message.replace(/<(?:.|\n)*?>/gm, '').length * typingSpeed) + anime.random(400, 600));
   }
 
-  sendMessages();
+  // Plain bubbles with no fixed sizes, so they reflow with the screen.
+  var showAll = function() {
+    showingAll = true;
+    messagesEl.innerHTML = '';
+    messages.forEach(function(message, i) {
+      var elements = createBubbleElements(message);
+      elements.loading.remove();
+      elements.bubble.className = 'bubble left static' + (i === messages.length - 1 ? ' cornered' : '');
+      elements.bubble.style.opacity = '1';
+      messagesEl.appendChild(elements.bubble);
+      messagesEl.appendChild(document.createElement('br'));
+    });
+  }
+
+  // Tap or press a key to skip the typing animation.
+  document.addEventListener('click', function(event) {
+    if (!showingAll && !event.target.closest('a')) showAll();
+  });
+  document.addEventListener('keydown', function(event) {
+    if (!showingAll && (event.key === 'Enter' || event.key === ' ' || event.key === 'Escape') && !event.target.closest('a')) showAll();
+  });
+
+  // Animated bubbles have fixed widths, so redraw them when the width changes.
+  var lastWidth = window.innerWidth;
+  window.addEventListener('resize', function() {
+    if (window.innerWidth === lastWidth) return;
+    lastWidth = window.innerWidth;
+    showAll();
+  });
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    showAll();
+  } else {
+    sendMessages();
+  }
 
 }

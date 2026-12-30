@@ -1,6 +1,6 @@
 # 👋 hi.naswih.com
 
-Minimal iMessage-style personal landing page for **Naswih** — Network Engineer based in Oman.
+Minimal iMessage-style personal landing page for **Naswih** — IT Support Engineer focused on networking, based in Oman.
 
 Live at [hi.naswih.com](https://hi.naswih.com) · Portfolio at [naswih.com](https://naswih.com)
 
